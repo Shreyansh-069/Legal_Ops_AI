@@ -4,6 +4,27 @@ import { Gavel, Scale, Sun, Moon, ArrowRight, X, Code2, Database, Sparkles, Cpu,
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 
+const DEVELOPERS = [
+  {
+    name: 'Shreyansh Nechaniya',
+    role: 'Developer',
+    linkedin: 'https://www.linkedin.com/in/shreyansh-nechaniya-4b5771375/',
+    github: 'https://github.com/Shreyansh-069',
+  },
+  {
+    name: 'Ekansh Shandilya',
+    role: 'Developer',
+    linkedin: 'https://www.linkedin.com/in/ekansh-shandilya-971884348/',
+    github: 'https://github.com/2101ekansh-lab',
+  },
+  {
+    name: 'Arhan Khan',
+    role: 'Developer',
+    linkedin: 'https://www.linkedin.com/in/arhan-khan-80a365203/',
+    github: 'https://github.com/LmoaDed',
+  },
+];
+
 export default function Landing() {
   const { theme, toggleTheme } = useTheme();
   const { user } = useAuth();
@@ -187,7 +208,7 @@ export default function Landing() {
       {/* "Know About the Makers" Modal */}
       {showMakers && (
         <div className="fixed inset-0 bg-black/40 dark:bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 transition-opacity duration-300 animate-in fade-in">
-          <div className="bg-surface-raised border border-border rounded-lg shadow-xl w-full max-w-xl overflow-hidden animate-in zoom-in-95 duration-200">
+          <div className="bg-surface-raised border border-border rounded-lg shadow-xl w-full max-w-2xl overflow-hidden animate-in zoom-in-95 duration-200">
             {/* Modal Header */}
             <div className="px-6 py-4 border-b border-border-light flex items-center justify-between bg-surface-muted/50">
               <div className="flex items-center gap-2">
@@ -209,123 +230,72 @@ export default function Landing() {
               </p>
 
               {/* Creators grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {/* Creator 1 */}
-                <div className="p-5 rounded-lg bg-surface border border-border-light flex flex-col items-center text-center space-y-3">
-                  <div>
-                    <h4 className="font-serif font-semibold text-sm text-text">Shreyansh Nechaniya</h4>
-                    <p className="text-[10px] text-text-faint uppercase tracking-wider mt-0.5">Developer</p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {DEVELOPERS.map((dev) => (
+                  <div
+                    key={dev.name}
+                    className="p-5 rounded-lg bg-surface border border-border-light flex flex-col items-center text-center space-y-3"
+                  >
+                    <div>
+                      <h4 className="font-serif font-semibold text-sm text-text">{dev.name}</h4>
+                      <p className="text-[10px] text-text-faint uppercase tracking-wider mt-0.5">{dev.role}</p>
+                    </div>
+                    <div className="flex gap-4">
+                      {dev.linkedin && (
+                        <a
+                          href={dev.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-text-muted hover:text-brass transition-colors duration-200"
+                          aria-label={`${dev.name} LinkedIn`}
+                        >
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="lucide lucide-linkedin"
+                          >
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                            <rect width="4" height="12" x="2" y="9" />
+                            <circle cx="4" cy="4" r="2" />
+                          </svg>
+                        </a>
+                      )}
+                      {dev.github && (
+                        <a
+                          href={dev.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-text-muted hover:text-brass transition-colors duration-200"
+                          aria-label={`${dev.name} GitHub`}
+                        >
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="lucide lucide-github"
+                          >
+                            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                            <path d="M9 18c-4.51 2-5-2-7-2" />
+                          </svg>
+                        </a>
+                      )}
+                    </div>
                   </div>
-                  <div className="flex gap-4">
-                    <a
-                      href="https://www.linkedin.com/in/shreyansh-nechaniya-4b5771375/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-text-muted hover:text-brass transition-colors duration-200"
-                      aria-label="LinkedIn"
-                    >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="lucide lucide-linkedin"
-                      >
-                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                        <rect width="4" height="12" x="2" y="9" />
-                        <circle cx="4" cy="4" r="2" />
-                      </svg>
-                    </a>
-                    <a
-                      href="https://github.com/Shreyansh-069"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-text-muted hover:text-brass transition-colors duration-200"
-                      aria-label="GitHub"
-                    >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="lucide lucide-github"
-                      >
-                        <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-                        <path d="M9 18c-4.51 2-5-2-7-2" />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-
-                {/* Creator 2 */}
-                <div className="p-5 rounded-lg bg-surface border border-border-light flex flex-col items-center text-center space-y-3">
-                  <div>
-                    <h4 className="font-serif font-semibold text-sm text-text">Ekansh Shandilya</h4>
-                    <p className="text-[10px] text-text-faint uppercase tracking-wider mt-0.5">Developer</p>
-                  </div>
-                  <div className="flex gap-4">
-                    <a
-                      href="https://www.linkedin.com/in/ekansh-shandilya-971884348/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-text-muted hover:text-brass transition-colors duration-200"
-                      aria-label="LinkedIn"
-                    >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="lucide lucide-linkedin"
-                      >
-                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                        <rect width="4" height="12" x="2" y="9" />
-                        <circle cx="4" cy="4" r="2" />
-                      </svg>
-                    </a>
-                    <a
-                      href="https://github.com/2101ekansh-lab"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-text-muted hover:text-brass transition-colors duration-200"
-                      aria-label="GitHub"
-                    >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="lucide lucide-github"
-                      >
-                        <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-                        <path d="M9 18c-4.51 2-5-2-7-2" />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
+                ))}
               </div>
-
-
             </div>
 
             {/* Modal Footer */}
