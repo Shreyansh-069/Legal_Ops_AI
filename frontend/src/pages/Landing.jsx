@@ -17,12 +17,6 @@ const DEVELOPERS = [
     linkedin: 'https://www.linkedin.com/in/ekansh-shandilya-971884348/',
     github: 'https://github.com/2101ekansh-lab',
   },
-  {
-    name: 'Arhan Khan',
-    role: 'Developer',
-    linkedin: 'https://www.linkedin.com/in/arhan-khan-80a365203/',
-    github: 'https://github.com/LmoaDed',
-  },
 ];
 
 export default function Landing() {
@@ -208,7 +202,7 @@ export default function Landing() {
       {/* "Know About the Makers" Modal */}
       {showMakers && (
         <div className="fixed inset-0 bg-black/40 dark:bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 transition-opacity duration-300 animate-in fade-in">
-          <div className="bg-surface-raised border border-border rounded-lg shadow-xl w-full max-w-2xl overflow-hidden animate-in zoom-in-95 duration-200">
+          <div className="bg-surface-raised border border-border rounded-lg shadow-xl w-full max-w-xl overflow-hidden animate-in zoom-in-95 duration-200">
             {/* Modal Header */}
             <div className="px-6 py-4 border-b border-border-light flex items-center justify-between bg-surface-muted/50">
               <div className="flex items-center gap-2">
@@ -230,7 +224,7 @@ export default function Landing() {
               </p>
 
               {/* Creators grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {DEVELOPERS.map((dev) => (
                   <div
                     key={dev.name}
